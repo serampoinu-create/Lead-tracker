@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lead.name }} - Lead Tracker{% endblock %}
+
+{% block content %}
+  <div class="max-w-3xl">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <a href="{{ url_for('main.list_leads') }}" class="text-sm text-gray-600 hover:text-gray-900">
+          &larr; Back to leads
+        </a>
+        <div class="flex items-center gap-3 mt-2">
+          <h1 class="text-2xl font-bold tracking-tight">{{ lead.name }}</h1>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
+            {{ lead.status }}
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="{{ url_for('main.edit_lead', lead_id=lead.id) }}" class="inline-flex items-center px-4 py-2 rounded-md border border-gray-300 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50">
+          Edit
+        </a>
+        <form method="post" action="{{ url_for('main.delete_lead', lead_id=lead.id) }}" onsubmit="return confirm('Delete this lead?');">
+          <button type="submit" class="inline-flex items-center px-4 py-2 rounded-md bg-red-600 text-white text-sm font-medium hover:bg-red-700">
+            Delete
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-lg divide-y divide-gray-200 text-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 gap-2">
+        <dt class="font-medium text-gray-500">Business Type</dt>
+        <dd class="sm:col-span-2 text-gray-900">{{ lead.business_type or "—" }}</dd>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 gap-2">
+        <dt class="font-medium text-gray-500">Area</dt>
+        <dd class="sm:col-span-2 text-gray-900">{{ lead.area or "—" }}</dd>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 gap-2">
+        <dt class="font-medium text-gray-500">Phone</dt>
+        <dd class="sm:col-span-2 text-gray-900">{{ lead.phone or "—" }}</dd>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 gap-2">
+        <dt class="font-medium text-gray-500">Email</dt>
+        <dd class="sm:col-span-2 text-gray-900">{{ lead.email or "—" }}</dd>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 gap-2">
+        <dt class="font-medium text-gray-500">Website Status</dt>
+        <dd class="sm:col-span-2 text-gray-900">{{ lead.website_status or "—" }}</dd>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 gap-2">
+        <dt class="font-medium text-gray-500">Demo URL</dt>
+        <dd class="sm:col-span-2 text-gray-900 break-all">
+          {% if lead.demo_url and (lead.demo_url.startswith('http://') or lead.demo_url.startswith('https://')) %}
+            <a href="{{ lead.demo_url }}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">
+              {{ lead.demo_url }}
+            </a>
+          {% else %}
+            {{ lead.demo_url or "—" }}
+          {% endif %}
+        </dd>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 gap-2">
+        <dt class="font-medium text-gray-500">Notes</dt>
+        <dd class="sm:col-span-2 text-gray-900 whitespace-pre-line">{{ lead.notes or "—" }}</dd>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 px-6 py-4 gap-2">
+        <dt class="font-medium text-gray-500">Created At</dt>
+        <dd class="sm:col-span-2 text-gray-900">{{ lead.created_at.strftime('%Y-%m-%d %H:%M UTC') if lead.created_at else "—" }}</dd>
+      </div>
+    </div>
+  </div>
+{% endblock %}

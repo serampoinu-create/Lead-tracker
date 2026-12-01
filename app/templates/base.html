@@ -7,7 +7,33 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen">
+  <header class="bg-white border-b border-gray-200">
+    <nav class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="{{ url_for('main.index') }}" class="text-lg font-bold tracking-tight text-gray-900">
+        Lead Tracker
+      </a>
+      <div class="flex items-center gap-4 text-sm font-medium">
+        <a href="{{ url_for('main.list_leads') }}" class="text-gray-700 hover:text-gray-900">Leads</a>
+        <a href="{{ url_for('main.create_lead') }}" class="inline-flex items-center px-3 py-1.5 rounded-md bg-gray-900 text-white hover:bg-gray-800">
+          + New Lead
+        </a>
+      </div>
+    </nav>
+  </header>
+
   <main class="max-w-5xl mx-auto px-4 py-8">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="space-y-2 mb-6">
+          {% for category, message in messages %}
+            <div class="px-4 py-3 rounded-md border text-sm {{ 'bg-red-50 border-red-200 text-red-800' if category == 'error' else 'bg-green-50 border-green-200 text-green-800' }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
     {% block content %}{% endblock %}
   </main>
 </body>

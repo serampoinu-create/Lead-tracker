@@ -28,7 +28,7 @@ Replace manual tracking in notes and chat apps with one place to see every lead,
 
 ## Stages
 1. [x] Project setup: Flask app, config, SQLite database, base template
-2. [ ] Lead model and CRUD routes
+2. [x] Lead model and CRUD routes
 3. [ ] Status field and lead list with filters
 4. [ ] Message log per lead
 5. [ ] Follow-up dashboard (3-day rule)

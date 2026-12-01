@@ -9,6 +9,7 @@ load_dotenv(BASE_DIR / ".env")
 class Config:
     """Application configuration loaded from environment variables."""
 
+    SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
     _raw_db_path = os.getenv("DATABASE_PATH", "lead_tracker.db")
     _db_path = Path(_raw_db_path)
     if not _db_path.is_absolute():

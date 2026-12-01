@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}{{ "Edit Lead" if lead else "New Lead" }} - Lead Tracker{% endblock %}
+
+{% block content %}
+  {% set is_edit = lead is not none %}
+  <div class="max-w-2xl">
+    <div class="mb-6">
+      <a href="{{ url_for('main.lead_detail', lead_id=lead.id) if is_edit else url_for('main.list_leads') }}" class="text-sm text-gray-600 hover:text-gray-900">
+        &larr; {{ "Back to lead" if is_edit else "Back to leads" }}
+      </a>
+      <h1 class="text-2xl font-bold tracking-tight mt-2">
+        {{ "Edit Lead" if is_edit else "New Lead" }}
+      </h1>
+    </div>
+
+    <form
+      method="post"
+      action="{{ url_for('main.edit_lead', lead_id=lead.id) if is_edit else url_for('main.create_lead') }}"
+      class="bg-white border border-gray-200 rounded-lg p-6 space-y-5"
+    >
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+          Name <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          value="{{ form_data.get('name', '') if form_data else (lead.name if lead else '') }}"
+          class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+        >
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="business_type" class="block text-sm font-medium text-gray-700 mb-1">Business Type</label>
+          <input
+            type="text"
+            id="business_type"
+            name="business_type"
+            placeholder="e.g. Cafe, Clinic"
+            value="{{ form_data.get('business_type', '') if form_data else (lead.business_type or '' if lead else '') }}"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+          >
+        </div>
+
+        <div>
+          <label for="area" class="block text-sm font-medium text-gray-700 mb-1">Area</label>
+          <input
+            type="text"
+            id="area"
+            name="area"
+            placeholder="e.g. Thangal Bazar"
+            value="{{ form_data.get('area', '') if form_data else (lead.area or '' if lead else '') }}"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+          >
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+          <input
+            type="text"
+            id="phone"
+            name="phone"
+            value="{{ form_data.get('phone', '') if form_data else (lead.phone or '' if lead else '') }}"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+          >
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ form_data.get('email', '') if form_data else (lead.email or '' if lead else '') }}"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+          >
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="website_status" class="block text-sm font-medium text-gray-700 mb-1">Website Status</label>
+          {% set current_website_status = form_data.get('website_status', '') if form_data else (lead.website_status or '' if lead else '') %}
+          <select
+            id="website_status"
+            name="website_status"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gray-900"
+          >
+            <option value="">-- Select --</option>
+            {% for option in website_statuses %}
+              <option value="{{ option }}" {{ "selected" if current_website_status == option else "" }}>
+                {{ option }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="demo_url" class="block text-sm font-medium text-gray-700 mb-1">Demo URL</label>
+          <input
+            type="url"
+            id="demo_url"
+            name="demo_url"
+            placeholder="https://..."
+            value="{{ form_data.get('demo_url', '') if form_data else (lead.demo_url or '' if lead else '') }}"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+          >
+        </div>
+      </div>
+
+      <div>
+        <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+        <textarea
+          id="notes"
+          name="notes"
+          rows="4"
+          class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+        >{{ form_data.get('notes', '') if form_data else (lead.notes or '' if lead else '') }}</textarea>
+      </div>
+
+      <div class="flex items-center gap-3 pt-2">
+        <button type="submit" class="inline-flex items-center px-4 py-2 rounded-md bg-gray-900 text-white text-sm font-medium hover:bg-gray-800">
+          {{ "Save Changes" if is_edit else "Save Lead" }}
+        </button>
+        <a href="{{ url_for('main.lead_detail', lead_id=lead.id) if is_edit else url_for('main.list_leads') }}" class="inline-flex items-center px-4 py-2 rounded-md border border-gray-300 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
